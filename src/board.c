@@ -6,43 +6,75 @@
 #include "constants.h"
 
 #include <stdlib.h>
+#include <stdio.h>
 
-#define CalcIndex(file, rank) ((file) * 8 + (rank))
-
-piece_t** board_init()
+board_t board_init()
 {
-    piece_t** board = (piece_t**)malloc(sizeof(piece_t*) * 8 * 8);
+	board_t board;
 
-	// white pieces
-	*(board + CalcIndex(A, ONE)) = &(piece_t){"R", WHITE};
-    *(board + CalcIndex(B, ONE)) = &(piece_t){"N", WHITE};
-    *(board + CalcIndex(C, ONE)) = &(piece_t){"B", WHITE};
-    *(board + CalcIndex(D, ONE)) = &(piece_t){"Q", WHITE};
-    *(board + CalcIndex(E, ONE)) = &(piece_t){"K", WHITE};
-    *(board + CalcIndex(F, ONE)) = &(piece_t){"B", WHITE};
-    *(board + CalcIndex(G, ONE)) = &(piece_t){"N", WHITE};
-    *(board + CalcIndex(H, ONE)) = &(piece_t){"R", WHITE};
+	board.a_file = (piece_t*)malloc(BOARD_SIZE * sizeof(piece_t));
+	board.b_file = (piece_t*)malloc(BOARD_SIZE * sizeof(piece_t));
+	board.c_file = (piece_t*)malloc(BOARD_SIZE * sizeof(piece_t));
+	board.d_file = (piece_t*)malloc(BOARD_SIZE * sizeof(piece_t));
+	board.e_file = (piece_t*)malloc(BOARD_SIZE * sizeof(piece_t));
+	board.f_file = (piece_t*)malloc(BOARD_SIZE * sizeof(piece_t));
+	board.g_file = (piece_t*)malloc(BOARD_SIZE * sizeof(piece_t));
+	board.h_file = (piece_t*)malloc(BOARD_SIZE * sizeof(piece_t));
 
-    for (int file = A; file <= H; file++)
-        *(board + CalcIndex(file, TWO)) = &(piece_t){"P", WHITE};
+	for (int i = 0; i < BOARD_SIZE; i++)
+    {
+        (board.a_file + i)->colour = WHITE;
 
-    // black pieces
-    *(board + CalcIndex(A, EIGHT)) = &(piece_t){"R", BLACK};
-    *(board + CalcIndex(B, EIGHT)) = &(piece_t){"N", BLACK};
-    *(board + CalcIndex(C, EIGHT)) = &(piece_t){"B", BLACK};
-    *(board + CalcIndex(D, EIGHT)) = &(piece_t){"Q", BLACK};
-    *(board + CalcIndex(E, EIGHT)) = &(piece_t){"K", BLACK};
-    *(board + CalcIndex(F, EIGHT)) = &(piece_t){"B", BLACK};
-    *(board + CalcIndex(G, EIGHT)) = &(piece_t){"N", BLACK};
-    *(board + CalcIndex(H, EIGHT)) = &(piece_t){"R", BLACK};
+		(board.a_file + i)->colour = WHITE;
+		(board.a_file + i)->type = PAWN;
+    }
 
-    for (int file = B; file <= H; file++)
-        *(board + CalcIndex(file, SEVEN)) = &(piece_t){"P", BLACK};
+	for (int i = 0; i < BOARD_SIZE; i++)
+    {
+        (board.a_file + i)->colour = BLACK;
 
-    return board;
+        (board.a_file + i)->colour = BLACK;
+		(board.a_file + i)->type = PAWN;
+    }
+
+	// fill the rest of spaces with none
+	for (int i = 0; i < BOARD_SIZE; i++)
+    {
+        (board.a_file + i)->colour = NONE;
+        (board.a_file + i)->colour = NONE;
+        (board.a_file + i)->colour = NONE;
+        (board.a_file + i)->colour = NONE;
+    }
+
+	board.a_file->type = ROOK;
+	(board.a_file + 1)->type = KNIGHT;
+	(board.a_file + 2)->type = BISHOP;
+	(board.a_file + 3)->type = QUEEN;
+	(board.a_file + 4)->type = KING;
+	(board.a_file + 5)->type = BISHOP;
+	(board.a_file + 6)->type = KNIGHT;
+	(board.a_file + 7)->type = ROOK;
+
+	board.h_file->type = ROOK;
+	(board.h_file + 1)->type = KNIGHT;
+	(board.h_file + 2)->type = BISHOP;
+	(board.h_file + 3)->type = QUEEN;
+	(board.h_file + 4)->type = KING;
+	(board.h_file + 5)->type = BISHOP;
+	(board.h_file + 6)->type = KNIGHT;
+	(board.h_file + 7)->type = ROOK;
+
+	return board;
 }
 
-void board_destroy(piece_t** board)
+void board_destroy(board_t board)
 {
-    free(board);
+    free(board.a_file);
+	free(board.b_file);
+	free(board.c_file);
+	free(board.d_file);
+	free(board.e_file);
+	free(board.f_file);
+	free(board.g_file);
+	free(board.h_file);
 }

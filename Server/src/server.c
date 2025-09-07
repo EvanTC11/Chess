@@ -62,3 +62,22 @@ int server_await_clients(server_t* server)
     printf("Black connected\n");
     return 1;
 }
+
+int server_send_board(board_t* board, SOCKET* client)
+{
+    int board_size = sizeof(board_t);
+    char* buffer = (char*)malloc(board_size * sizeof(char));
+    if (!buffer)
+        return 0;
+
+    memcpy(buffer, board, board_size);
+
+    if (send(*client, buffer, board_size, 0) < 0)
+    {
+        free(buffer);
+        return 0;
+    }
+
+    free(buffer);
+    return 1;
+}

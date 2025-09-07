@@ -3,4 +3,10 @@ project(Client C)
 
 set(CMAKE_C_STANDARD 11)
 
-add_executable(Client main.c)
+include_directories(Client include ../include)
+add_executable(Client src/main.c ../src/board.c
+        src/client.c
+        src/client.c
+        include/client.h)
+
+target_link_libraries(Client ws2_32)

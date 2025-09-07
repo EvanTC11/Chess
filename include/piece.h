@@ -7,10 +7,5 @@
 
 #include "constants.h"
 
-typedef enum
-{
-    PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING
-} PieceType;
-
 
 #endif //INCLUDE_PIECE_H

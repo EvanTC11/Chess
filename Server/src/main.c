@@ -24,8 +24,20 @@ int main(void)
     }
 
     // init board
-    piece_t** board = board_init();
+    board_t board = board_init();
+    if (!server_send_board(&board, &server.white_client_sock))
+    {
+        printf("Failed to send board to white\n");
+        return 1;
+    }
+
+    bool running = true;
+    while (running)
+    {
 
 
+    }
+
+    board_destroy(board);
     return 0;
 }
