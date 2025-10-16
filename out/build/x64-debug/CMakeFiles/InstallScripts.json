@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/happy/source/repos/Chess/out/build/x64-debug/cmake_install.cmake",
+		"C:/Users/happy/source/repos/Chess/out/build/x64-debug/Client/cmake_install.cmake",
+		"C:/Users/happy/source/repos/Chess/out/build/x64-debug/Server/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

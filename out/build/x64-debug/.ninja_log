@@ -1,0 +1,11 @@
+# ninja log v6
+14	64	7823454499894013	Client/CMakeFiles/Client.dir/__/shared/src/Mover.c.obj	2beedb34650c15c6
+23	65	7823454499985776	Server/CMakeFiles/Server.dir/__/shared/src/Mover.c.obj	46bd88d3c517c6b5
+7	271	7823454499820411	Client/CMakeFiles/Client.dir/Main.c.obj	7123176be035d7bd
+11	273	7823454499859190	Client/CMakeFiles/Client.dir/Client.c.obj	bc5c2213e56ab252
+17	282	7823454499915812	Server/CMakeFiles/Server.dir/Main.c.obj	f55f293a2016eee4
+20	285	7823454499948325	Server/CMakeFiles/Server.dir/Server.c.obj	949592d8c25f5fdf
+285	476	7823454502604736	Server/Server.exe	a07df21e8aaf5a9f
+273	476	7823454502486816	Client/Client.exe	a94591274cd59042
+8	240	7823456227098019	Client/CMakeFiles/Client.dir/Main.c.obj	7123176be035d7bd
+241	329	7823456229429212	Client/Client.exe	a94591274cd59042

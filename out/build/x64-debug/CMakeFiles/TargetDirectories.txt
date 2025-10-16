@@ -1,0 +1,8 @@
+C:/Users/happy/source/repos/Chess/out/build/x64-debug/CMakeFiles/edit_cache.dir
+C:/Users/happy/source/repos/Chess/out/build/x64-debug/CMakeFiles/rebuild_cache.dir
+C:/Users/happy/source/repos/Chess/out/build/x64-debug/Client/CMakeFiles/Client.dir
+C:/Users/happy/source/repos/Chess/out/build/x64-debug/Client/CMakeFiles/edit_cache.dir
+C:/Users/happy/source/repos/Chess/out/build/x64-debug/Client/CMakeFiles/rebuild_cache.dir
+C:/Users/happy/source/repos/Chess/out/build/x64-debug/Server/CMakeFiles/Server.dir
+C:/Users/happy/source/repos/Chess/out/build/x64-debug/Server/CMakeFiles/edit_cache.dir
+C:/Users/happy/source/repos/Chess/out/build/x64-debug/Server/CMakeFiles/rebuild_cache.dir
