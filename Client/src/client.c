@@ -47,14 +47,14 @@ void client_disconnect(client_t* client)
     WSACleanup();
 }
 
-int client_update_board(client_t* client, board_t* board_to_update)
-{
-    const int board_size = sizeof(board_t);
-    if (recv(client->sock, (char*)board_to_update, board_size, 0) < 0)
-        return 0;
-
-    return 1;
-}
+// int client_update_board(client_t* client, board_t* board_to_update)
+// {
+//     const int board_size = sizeof(board_t);
+//     if (recv(client->sock, (char*)board_to_update, board_size, 0) < 0)
+//         return 0;
+//
+//     return 1;
+// }
 
 int client_send(client_t* client, const char* message, const int message_size)
 {
