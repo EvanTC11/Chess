@@ -30,6 +30,6 @@ int server_connect(server_t* server);
 int server_await_clients(server_t* server);
 
 int server_send_board(board_t* board, SOCKET* client);
-int server_receive_board(board_t* board, SOCKET* client, moveinfo_t move);
+// int server_receive_board(board_t* board, SOCKET* client, moveinfo_t move);
 
 #endif //SERVER_SERVER_H

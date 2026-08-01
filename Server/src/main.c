@@ -1,6 +1,6 @@
 #include <piece.h>
 
-#include "constants.h"
+#include "const.h"
 #include "server.h"
 #include "board.h"
 
@@ -24,7 +24,8 @@ int main(void)
     }
 
     // init board
-    board_t board = board_init();
+    board_t board = {};
+    board_init(&board);
     if (!server_send_board(&board, &server.white_client_sock))
     {
         printf("Failed to send board to white\n");
@@ -38,6 +39,6 @@ int main(void)
 
     }
 
-    board_destroy(board);
+    board_destroy(&board);
     return 0;
 }

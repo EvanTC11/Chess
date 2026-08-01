@@ -1,11 +1,38 @@
-//
-// Created by happy on 04/09/2025.
-//
+#ifndef CHESS_PIECE_H
+#define CHESS_PIECE_H
 
-#ifndef INCLUDE_PIECE_H
-#define INCLUDE_PIECE_H
+#include <stdbool.h>
+#include <stdint.h>
 
-#include "constants.h"
+typedef enum piece_id
+{
+    PAWN,
+    ROOK,
+    KNIGHT,
+    BISHOP,
+    QUEEN,
+    KING
+} piece_id_t;
+
+typedef enum colour
+{
+    WHITE,
+    BLACK
+} colour_t;
+
+typedef struct pos
+{
+    uint32_t file, rank;
+} pos_t;
+
+typedef struct piece
+{
+    piece_id_t id;
+    const char* str_id;
+    colour_t colour;
+    bool moved;
+    pos_t pos;
+} piece_t;
 
 
-#endif //INCLUDE_PIECE_H
+#endif //CHESS_PIECE_H
