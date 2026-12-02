@@ -6,13 +6,16 @@
 
 #include "Client.h"
 
-#pragma comment(lib, "Ws2_32.lib")
+#if defined(_WIN32) | defined(_WIN64)
+    #pragma comment(lib, "Ws2_32.lib")
+#endif
 
 client_t* client_create(client_t* client, char* address, const int port)
 {
-    client->address = address;
+    client->addr_str = address;
     client->port = port;
 
+#if defined(_WIN32) | defined(_WIN64)
     if (WSAStartup(MAKEWORD(2, 2), &client->wsaData) != 0)
     {
         printf("WSAStartup failed. Error Code : %d", WSAGetLastError());
@@ -25,17 +28,26 @@ client_t* client_create(client_t* client, char* address, const int port)
         return NULL;
     }
 
-    memset(&client->server, 0, sizeof(client->server));
-    client->server.sin_family = AF_INET;
-    client->server.sin_addr.s_addr = inet_addr(client->address);
-    client->server.sin_port = htons(client->port);
+#else
+    client->sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (client->sock == -1) {
+        return NULL;
+    }
+
+    bzero(&client->addr, sizeof(client->addr));
+
+#endif
+
+    client->addr.sin_family = AF_INET;
+    client->addr.sin_addr.s_addr = inet_addr(client->addr_str);
+    client->addr.sin_port = htons(client->port);
 
     return client;
 }
 
 int client_connect(client_t* client)
 {
-    if (connect(client->sock, (struct sockaddr*)&client->server, sizeof(client->server)) < 0)
+    if (connect(client->sock, (struct sockaddr*)&client->addr, sizeof(client->addr)) != 0)
         return 0;
 
     return 1;
@@ -43,8 +55,12 @@ int client_connect(client_t* client)
 
 void client_disconnect(client_t* client)
 {
+#if defined(_WIN32) | defined(_WIN64)
     closesocket(client->sock);
     WSACleanup();
+#else
+    close(client->sock);
+#endif
 }
 
 //int client_update_board(client_t* client, board_t* board_to_update)

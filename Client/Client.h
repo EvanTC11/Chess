@@ -5,18 +5,40 @@
 #ifndef CLIENT_CLIENT_H
 #define CLIENT_CLIENT_H
 
+#if defined(_WIN32) | defined(_WIN64)
 #include <winsock2.h>
+    typedef struct client
+    {
+        char* addr_str;
+        int port;
 
-typedef struct client
-{
-    char* address;
-    int port;
+        WSADATA wsaData;
 
-    WSADATA wsaData;
+        SOCKET sock;
+        struct sockaddr_in server;
+    } client_t;
 
-    SOCKET sock;
-    struct sockaddr_in server;
-} client_t;
+#elif __linux__ || __APPLE__
+    #include <arpa/inet.h>
+    #include <netdb.h>
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <sys/socket.h>
+    #include <unistd.h>
+    #include <strings.h>
+
+    typedef struct client
+    {
+        char* addr_str;
+        int port;
+
+        int sock;
+        struct sockaddr_in addr;
+    } client_t;
+
+#else
+    #error "Unsupported platform"
+#endif
 
 client_t* client_create(client_t* client, char* address, int port);
 

@@ -21,5 +21,9 @@ int main()
 	}
 	
 	printf("Connected to server\n");
+	while (1) {
+		
+	}
+
 	return 0;
 }

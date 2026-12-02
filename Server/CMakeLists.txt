@@ -1,7 +1,9 @@
 include_directories(Server "../shared/include")
 add_executable (Server "Main.c" "Server.c"  "../shared/src/Mover.c"  "Server.h")
 
-target_link_libraries(Server PRIVATE ws2_32)
+if (WIN32)
+    target_link_libraries(Server PRIVATE ws2_32)
+endif()
 
 #set_target_properties(Server PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/Server")
 
