@@ -1,5 +1,6 @@
 #include <stdio.h>
 
+#include "board.h"
 #include "Const.h"
 #include "Server.h"
 
@@ -20,21 +21,19 @@ int main(void)
         return 1;
     }
 
-    //// init board
-    //board_t board = board_init();
-    //if (!server_send_board(&board, &server.white_client_sock))
-    //{
-    //    printf("Failed to send board to white\n");
-    //    return 1;
-    //}
+    board_t* board = board_create(&server);
 
-    //bool running = true;
-    //while (running)
-    //{
+    if (!server_send_board(&server, board, WHITE))
+    {
+        printf("Error sending board to white");
+        return 1;
+    }
 
+    if (!server_send_board(&server, board, BLACK))
+    {
+        printf("Error sending board to black");
+    }
 
-    //}
-
-    //board_destroy(board);
+    board_free(board);
     return 0;
 }

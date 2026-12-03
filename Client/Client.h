@@ -4,6 +4,7 @@
 
 #ifndef CLIENT_CLIENT_H
 #define CLIENT_CLIENT_H
+#include "board.h"
 
 #if defined(_WIN32) | defined(_WIN64)
 #include <winsock2.h>
@@ -15,7 +16,7 @@
         WSADATA wsaData;
 
         SOCKET sock;
-        struct sockaddr_in server;
+        struct sockaddr_in addr;
     } client_t;
 
 #elif __linux__ || __APPLE__
@@ -46,6 +47,6 @@ int client_connect(client_t* client);
 void client_disconnect(client_t* client);
 
 //int client_update_board(client_t* client, board_t* board_to_update);
-int client_send(client_t* client, const char* message, int message_size);
+int client_recv_board(client_t* client, board_t* board_buff);
 
 #endif //CLIENT_CLIENT_H

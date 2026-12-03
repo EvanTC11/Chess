@@ -72,10 +72,18 @@ void client_disconnect(client_t* client)
 //    return 1;
 //}
 
-int client_send(client_t* client, const char* message, const int message_size)
+int client_recv_board(client_t* client, board_t* board_buff)
 {
-    if (send(client->sock, message, message_size, 0) < 0)
+    char buff[1024] = { 0 };
+#if defined(_WIN32) | defined(_WIN64)
+    if (recv(client->sock, buff, sizeof(buff), 0) == SOCKET_ERROR)
+    {
         return 0;
+    }
 
+#else
+
+#endif
+    board_buff = (board_t*)buff;
     return 1;
 }

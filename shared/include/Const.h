@@ -9,7 +9,9 @@
 #define ADDRESS "127.0.0.1"
 #define PORT 8000
 
-#define BOARD_SIZE 8
+#define ROWS 8
+#define COLS ROWS
+
 #define MAXIMUM_POSSIBLE_MOVES 27 // Queen in the center of an empty board. TODO: calculate for each individual piece to reduce memory usage
 
 #endif //INCLUDE_CONSTANTS_H

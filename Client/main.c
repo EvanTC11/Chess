@@ -21,9 +21,14 @@ int main()
 	}
 	
 	printf("Connected to server\n");
-	while (1) {
-		
+
+	board_t* board = NULL;
+	if (!client_recv_board(&s_client, board))
+	{
+		return 1;
 	}
+
+	printf("Piece 0: %s\n", &board[0].pieces[0][0].m_id);
 
 	return 0;
 }

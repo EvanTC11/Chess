@@ -4,6 +4,7 @@
 
 #ifndef SERVER_SERVER_H
 #define SERVER_SERVER_H
+#include "Types.h"
 
 #if __linux__ || __APPLE__
     #include <stdio.h>
@@ -30,25 +31,25 @@
 
 
 #elif defined(_WIN64) || defined(_WIN32)
-    #include <winsock2.h>
-    typedef struct server
-    {
-        char* addr;
-        int port;
+#include <winsock2.h>
+typedef struct server
+{
+    char* addr_str;
+    int port;
 
-        int max_clients;
+    int max_clients;
 
-        WSADATA wsaData;
+    WSADATA wsaData;
 
-        SOCKET server_sock;
-        SOCKET white_client_sock;
-        SOCKET black_client_sock;
+    SOCKET server_sock;
+    SOCKET white_client_sock;
+    SOCKET black_client_sock;
 
-        struct sockaddr_in server;
-    } server_t;
+    struct sockaddr_in addr;
+} server_t;
 
 #else
-    #error "Unsupported compiler"
+#error "Unsupported compiler"
 #endif
 
 server_t* server_create(server_t* server, char* address, int port, int max_clients);
@@ -56,7 +57,7 @@ server_t* server_create(server_t* server, char* address, int port, int max_clien
 int server_connect(server_t* server);
 int server_await_clients(server_t* server);
 
-//int server_send_board(board_t* board, SOCKET* client);
-//int server_receive_board(board_t* board, SOCKET* client, moveinfo_t move);
+int server_send_board(server_t* server, board_t* board, piece_colour_t colour);
+int server_receive_board(server_t* server, board_t* board, piece_colour_t colour);
 
 #endif //SERVER_SERVER_H
